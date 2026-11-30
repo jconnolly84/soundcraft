@@ -1,0 +1,25 @@
+{
+  "upstream": "storytold/soundcraft",
+  "upstream_tag": "v0.21.0",
+  "upstream_ref": "8e700934fd37f74377b21d8625329ac517012e54",
+  "patched": true,
+  "workflow_run": 46469140366,
+  "built": "2026-11-30T17:09:49+00:00",
+  "zip_sha256": "71b94075254ccf8ed645f2b998714567a4d76ed04317eb5c72b75d9c4e249751",
+  "files": {
+    ".htaccess": "c92d61b428bff284fce08dc57f0255261476397f2cba5836c833974eded5c725",
+    ".trunk-lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ATTRIBUTION.md": "24fc91f7daf99fc34c6aeb221677784ce9fa19085660b2046e143bf2e44d4b3c",
+    "HOSTING.md": "55d414395314de569bbf54ab026f993f2dbb100192f7749a375c31b7aad80603",
+    "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "LICENSE-MIT": "6aff3a3f0d8eb4c2d4fca151a00cdf26d8ff3020889402a453381a12dba3381e",
+    "NOTICE": "caf3838af5da9b5b7a667125da097d93b7e7e332c65a9a6a154b8242ea21301b",
+    "README.md": "966d9f29ee16aa0abbfeaf713356860682563504afe858953e9cd2b03b4dfb4c",
+    "_headers": "e3e253de74fb99a761fc91d4dec4b81ad6a1022b29c98761b5ac1e8ba5aff05a",
+    "ai.storyteller.soundcraft-4f86cc0f1d19c49f.png": "b91bbf89680d702f8931d1a033465697ce814e2f62a9fdbadc4f4b76a1295dfe",
+    "index.html": "1346cb9d17204cc416cfdec005fc7f3fabf5652fbaf636c70cb80cc1e7546573",
+    "snippets/eframe-d31a8450ea12dfc1/inline0.js": "22a98f9d0c5a0532d291bdc9a3050439420b3d11143b4568fcfd3c66fff36995",
+    "soundcraft-web-230c50413476d4e4.js": "4776eb61993e4f55b4cd1f7a91af7236e4ab50f6e8052f006b0c438ee0b07e4d",
+    "soundcraft-web-8a20bea7a830110d_bg.wasm": "54d39409814930875e73285fdb0845f634cccc686fd6a94b6a1eee51c6840099"
+  }
+}
