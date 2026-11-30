@@ -5,10 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SoundCraft</title>
   <link rel="icon" type="image/png" href="./favicon.png">
-  <style>html,body{margin:0;height:100%;background:#131316;color:#eee;font:13px system-ui,sans-serif}body{display:flex;flex-direction:column}nav{display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid #444}nav img{width:24px;height:24px}a{color:#9bceff}iframe{border:0;flex:1;width:100%}</style>
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <link rel="stylesheet" href="./host.css">
+  <script src="./app.js" defer></script>
+  <script src="./lame.min.js" defer></script>
+  <script src="./export.js" defer></script>
+  <script src="./recovery.js" defer></script>
+  <script src="./video.js" defer></script>
+  <script src="./welcome.js" defer></script>
 </head>
 <body>
-  <nav><img src="./favicon.png" alt=""><strong>SoundCraft</strong> &middot; <a href="./app/NOTICE" target="_blank" rel="noopener">credits</a></nav>
-  <iframe src="./app/?empty" title="SoundCraft audio editor" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen></iframe>
+  <button id="show-toolbar" type="button" aria-controls="host-toolbar" aria-expanded="false" hidden>Show tools</button>
+  <nav id="host-toolbar" aria-label="Editor controls">
+    <span id="toolbar-info"><img class="app-icon" src="./favicon.png" alt="" width="24" height="24"><strong>SoundCraft</strong> &middot; <a href="./credits.html" target="_blank" rel="noopener">credits</a></span>
+    <button id="open-welcome" type="button">New / open</button>
+    <button id="add-sound" type="button" title="Adds a WAV, MP3, OGG, FLAC or M4A sound (or the sound of a video) on a new track">Add a sound</button>
+    <button id="save-project" type="button" title="Downloads your project file (.scraftz), with all its sounds inside">Save project</button>
+    <button id="export-mp3" type="button" class="primary" data-export="mp3" title="Makes an MP3 of the whole project">Export MP3</button>
+    <details id="export-more">
+      <summary title="Other export choices">Other exports</summary>
+      <div class="menu-list">
+        <p>Every choice here has been tested in this browser version.</p>
+        <button type="button" data-export="wav">WAV (full quality, bigger file)</button>
+        <button type="button" data-export="flac">FLAC (full quality, smaller than WAV)</button>
+        <button type="button" data-export="stems">Each track as its own WAV (stems)</button>
+        <button type="button" data-export="midi">Notes as a MIDI file</button>
+        <button type="button" data-export="score">Sheet music (SVG picture, prints from the browser)</button>
+        <button type="button" data-export="musicxml">Sheet music for a notation program (MusicXML)</button>
+      </div>
+    </details>
+    <span id="export-status" role="status" aria-live="polite"></span>
+    <button id="duck-music" type="button" title="Turns the Music track down while someone is talking on the Voice track">Duck music under voice</button>
+    <button id="toggle-tools" type="button" aria-pressed="false" title="Shows the Tracks and Clips lists too, or goes back to the simple layout">More tools</button>
+    <details id="recovery-tools">
+      <summary>Recovery</summary>
+      <div class="panel">
+        <h2>If the browser crashes</h2>
+        <p>This page keeps a copy of your project <strong>in this browser</strong> every minute while you work. Open the page again on the <strong>same computer and browser profile</strong> and choose <em>Carry on with my last project</em>.</p>
+        <p id="recovery-last" class="small"></p>
+        <p>These copies are not online. Private browsing or school profile clean-up can erase them.</p>
+        <h2>Keep your own copy</h2>
+        <p><strong>Save project</strong> downloads a <code>.scraftz</code> file with all your sounds inside it. Next lesson: <em>New / open ▸ Open my project</em>.</p>
+      </div>
+    </details>
+    <details id="help-tools">
+      <summary>Help</summary>
+      <div class="panel" id="help-content">
+        <p class="lead">Short how-tos. Click one to open it. <kbd>Space</kbd> plays and stops. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes any mistake.</p>
+        <details open><summary>1. Add an instrument</summary>
+          <p>The templates already have instrument tracks. For another one choose <em>Track ▸ New...</em> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>), set the type to <strong>Instrument</strong> and click <strong>Create</strong>, then pick its sound in the track's instrument slot in the <strong>Mix</strong> window (<kbd>Ctrl</kbd>+<kbd>=</kbd>): <strong>Subtractive Synth</strong> (melody, bass, pads), <strong>Drum Synth</strong> (kick, snare, hi-hats) or <strong>Sampler</strong> (drag a short sound onto it to play it at different pitches).</p></details>
+        <details><summary>2. Draw notes (piano roll)</summary>
+          <p>Click a MIDI clip (the templates have empty ones ready) and use the <strong>MIDI Editor</strong> under the tracks. Pick the <strong>Pencil</strong> tool (at the top). Click to add a note, drag to make it longer, drag up or down to change the pitch. Select notes and press <kbd>Delete</kbd> to remove them. A new clip: <em>Clip ▸ New MIDI Clip</em>.</p>
+          <p><strong>Tidy the timing:</strong> select the notes, then <em>Event ▸ MIDI Operations ▸ Quantize</em>. <strong>Move them up or down:</strong> <em>Event ▸ MIDI Operations ▸ Transpose</em>. <strong>See sheet music:</strong> <em>Window ▸ Score Editor</em>.</p>
+          <p>On a Drum Synth each note is a drum: 36 kick, 38 snare, 39 clap, 42 closed hi-hat, 46 open hi-hat. The template's drum clip has a beat to start from.</p></details>
+        <details><summary>3. Add a sound or voice-over</summary>
+          <p>Click <strong>Add a sound</strong> (or <em>File ▸ Import ▸ Audio...</em>) and pick a WAV, MP3, OGG, FLAC or M4A file; it arrives on a new track. You can also drag files onto the editor. The browser version can't record a microphone: record your voice with another app (or make a text-to-speech file), then add it here.</p></details>
+        <details><summary>4. Trim, move and fade</summary>
+          <p>Use the <strong>Smart</strong> tool (the top-middle tool buttons lit together). Drag the middle of a clip to move it; drag its left or right edge to trim it; drag a top corner to make a fade. To cut a clip in two, click where you want the cut and press <kbd>Ctrl</kbd>+<kbd>E</kbd> (<em>Edit ▸ Separate</em>). Select a range and choose <em>Edit ▸ Fades ▸ Create...</em> for fades too.</p></details>
+        <details><summary>5. Add effects</summary>
+          <p>Open the <strong>Mix</strong> window (<kbd>Ctrl</kbd>+<kbd>=</kbd> switches between Mix and Edit). Click an empty <strong>insert</strong> slot at the top of a track's channel and choose an effect: <strong>EQ</strong> (bass and treble), <strong>Compressor</strong> (evens out a voice), <strong>Room</strong> or <strong>Plate Reverb</strong> (space), <strong>Mod Delay</strong> (echo), <strong>Chorus</strong>, <strong>Pitch Shifter</strong> and more. Click the effect to change its settings.</p></details>
+        <details><summary>6. Mix the levels</summary>
+          <p>In the Mix window drag each track's <strong>fader</strong> up or down and turn its <strong>pan</strong> knob left or right. Keep the main meter out of the red. To change a level over time, set the track's view to <strong>volume</strong> (the menu under the track name, which says <em>waveform</em> or <em>notes</em>) and click on the line to add points. In a podcast or advert, <strong>Duck music under voice</strong> (top bar) does this for you.</p></details>
+        <details><summary>7. Export an MP3</summary>
+          <p>Click <strong>Export MP3</strong> in this bar: it exports from the start to the end of the last clip. <strong>Other exports</strong> has WAV, FLAC, each track on its own, MIDI and sheet music.</p></details>
+        <details><summary>Soundtrack to a video</summary>
+          <p>Choose <em>New / open ▸ Start a new project ▸ Soundtrack to a video</em> and pick the video. It plays in a small window that follows SoundCraft's playhead, and its own sound goes on the <strong>Video sound</strong> track (turn it down or mute it). Your export is the soundtrack: put it together with the video in a video editor.</p></details>
+        <details><summary>Save, and carry on next lesson</summary>
+          <p>Click <strong>Save project</strong>. Your browser downloads a <code>.scraftz</code> file with all your sounds in it. Next lesson choose <em>New / open ▸ Open my project</em>.</p></details>
+        <details><summary>Something went wrong</summary>
+          <p>No sound? Click once inside the editor (browsers only play sound after a click) and check the computer's volume. Stuck or blank? Reload the page and choose <em>Carry on with my last project</em>. Can't find a list? Click <strong>More tools</strong>; <strong>Simple tools</strong> goes back.</p></details>
+      </div>
+    </details>
+    <button id="fullscreen-toggle" type="button">Full screen</button>
+    <button id="hide-toolbar" type="button" aria-controls="host-toolbar" aria-expanded="true">Hide tools</button>
+  </nav>
+  <iframe id="editor" title="SoundCraft audio editor" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen></iframe>
+
+  <div id="video-panel" hidden>
+    <div class="video-head"><span>Video (follows the playhead)</span><button type="button" id="video-close" aria-label="Close the video">×</button></div>
+    <video id="video-player" muted playsinline></video>
+  </div>
+
+  <div id="name-dialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="name-title" hidden>
+    <form class="card" id="name-form">
+      <h2 id="name-title">Name your project</h2>
+      <p><label>Project name <input id="name-input" type="text" maxlength="60" required></label></p>
+      <p class="small">Your browser downloads <strong id="name-preview"></strong>. Keep it in your work folder.</p>
+      <p><button type="submit" class="primary">Save</button> <button type="button" id="name-cancel">Cancel</button></p>
+    </form>
+  </div>
+
+  <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+    <div class="card">
+      <h1 id="welcome-title"><img class="app-icon" src="./favicon.png" alt="" width="28" height="28"> SoundCraft music and audio</h1>
+      <p id="welcome-loading" role="status">Loading the editor&hellip; (about 12 MB the first time)</p>
+      <div id="welcome-main" hidden>
+        <div class="choices">
+          <button type="button" id="w-new" class="big">Start a new project</button>
+          <button type="button" id="w-resume" class="big" hidden>Carry on with my last project</button>
+          <button type="button" id="w-open" class="big">Open my project (.scraftz)</button>
+          <button type="button" id="w-tour" class="big">Quick tour</button>
+        </div>
+        <p class="small">Your work stays on this computer. Nothing is uploaded. <button type="button" id="w-close" class="link">Close this screen</button></p>
+      </div>
+      <div id="welcome-templates" hidden>
+        <h2>What are you making?</h2>
+        <p id="w-replace-warning" class="note warn" hidden>The project that is open now will be closed. Save it first if you want to keep it.</p>
+        <div id="template-list" class="choices"></div>
+        <input id="w-video-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" hidden>
+        <button type="button" id="w-back">Back</button>
+      </div>
+      <div id="welcome-tour" hidden>
+        <h2>Quick tour</h2>
+        <ol class="tour">
+          <li>Each <strong>track</strong> is a row: instrument tracks play notes, audio tracks play sounds. Time runs left to right; the ruler shows bars and seconds.</li>
+          <li><kbd>Space</kbd> plays and stops. Click in a track to move the playhead.</li>
+          <li>Draw notes in the <strong>MIDI Editor</strong> under the tracks with the <strong>Pencil</strong>. Add sounds with <strong>Add a sound</strong>.</li>
+          <li>Effects and levels are in the <strong>Mix</strong> window (<kbd>Ctrl</kbd>+<kbd>=</kbd> switches Mix and Edit).</li>
+          <li>Finished? <strong>Export MP3</strong> (top bar). Keep your work with <strong>Save project</strong>.</li>
+        </ol>
+        <p class="small">Every step is in <strong>Help</strong> in the top bar.</p>
+        <button type="button" id="w-tour-back">Back</button>
+      </div>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
 </body>
 </html>

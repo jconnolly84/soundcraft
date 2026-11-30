@@ -51,6 +51,9 @@ HIDDEN = {
     'window.import_aaf': 'asks for a typed path and a media folder',
     'file.import_session_data': 'asks for a typed path',
     'session.save_template': 'templates live in a folder on the computer',
+    'session.save_copy': 'tested: fails in the browser ("operation not supported on this platform")',
+    'session.revert': 'tested: fails in the browser (re-reads the saved file from a path)',
+    'file.send_to_sibelius': 'tested: freezes the editor in the browser (File > Export > MusicXML works)',
     'track.save_preset': 'track presets cannot be loaded again in the browser',
     'track.load_preset': 'asks for a typed path',
     'mix.sampler_load': 'asks for a typed path (drag a sound onto the Sampler instead)',
@@ -80,10 +83,6 @@ HIDDEN = {
     # Desktop windows and app management.
     'app.quit': 'a browser tab is closed with the browser',
     'app.checkForUpdates': 'the page is updated by the school',
-    'window.mix_separate': 'opens a second desktop window',
-    'window.disk_usage': 'disks on the computer',
-    'window.system_usage': 'desktop only',
-    'window.task_manager': 'desktop only',
     'setup.transcription_settings': 'speech transcription is not part of the browser version',
 }
 
