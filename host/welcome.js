@@ -34,11 +34,24 @@ async function markers(list) {
 }
 
 async function tidyView(lengthS) {
-  await scExec('track.height', { height: 'medium' }).catch(() => {});
+  const d = await scDoc('full');
+  await scExec('track.height', { tracks: d.tracks.map((t) => t.id), height: 'small' }).catch(() => {});
   await scExec('view.zoom_fit', { width_px: Math.max(600, (SC.frame.clientWidth || 1200) - 420) }).catch(() => {});
   await scExec('edit.select_none', {}).catch(() => {});
   await scExec('transport.rtz', {}).catch(() => {});
+  // Show the first MIDI clip in the MIDI editor, ready for the Pencil.
+  const first = d.tracks.find((t) => t.kind && /instrument|midi/i.test(String(t.kind)) && (t.clips || []).length);
+  if (first) await scExec('edit.select', { clips: [first.clips[0].id], tracks: [first.id] }).catch(() => {});
   void lengthS;
+}
+
+/** Show "Duck music under voice" only when there are Voice and Music tracks. */
+async function updateDuckButton() {
+  try {
+    const d = await scDoc('summary');
+    const names = (d.tracks || []).map((t) => t.name);
+    document.getElementById('duck-music').hidden = !(names.some((n) => /voice|speech|narrat/i.test(n)) && names.some((n) => /music|bed/i.test(n)));
+  } catch (e) { /* editor busy */ }
 }
 
 const TEMPLATES = [
@@ -212,7 +225,8 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('w-open').onclick = () => { hideWelcome(); closeVideo(); scShortcut('o', { ctrl: true }); };
   document.getElementById('w-resume').onclick = async () => { hideWelcome(); closeVideo(); await restoreRecovery(); };
   document.getElementById('duck-music').onclick = duckMusic;
-  document.addEventListener('soundcraft-project', () => { projectStarted = true; });
+  document.addEventListener('soundcraft-project', () => { projectStarted = true; setTimeout(updateDuckButton, 2500); });
+  setInterval(updateDuckButton, 15000);
   showWelcome();
   document.addEventListener('soundcraft-ready', () => {
     document.getElementById('welcome-loading').hidden = true;

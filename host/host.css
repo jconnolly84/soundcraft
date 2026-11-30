@@ -59,7 +59,7 @@ body.exporting #export-mp4, body.exporting #export-more summary { opacity: .55; 
 #welcome h1 { display: flex; align-items: center; gap: 10px; }
 #welcome h1 .app-icon { border-radius: 22%; }
 #duck-music { font-size: 12px; }
-#video-panel { position: fixed; right: 14px; bottom: 34px; z-index: 22; width: min(400px, 40vw); background: #1d1e22; border: 1px solid #666; border-radius: 8px; box-shadow: 0 4px 20px #000a; overflow: hidden; resize: both; }
+#video-panel { position: fixed; right: 14px; bottom: 34px; z-index: 22; width: min(320px, 32vw); background: #1d1e22; border: 1px solid #666; border-radius: 8px; box-shadow: 0 4px 20px #000a; overflow: hidden; resize: both; }
 #video-panel[hidden] { display: none; }
 #video-panel .video-head { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 10px; font-size: 12px; color: #ccc; cursor: default; }
 #video-panel .video-head button { padding: 0 8px; }
@@ -70,3 +70,6 @@ body.exporting #export-mp4, body.exporting #export-more summary { opacity: .55; 
 .modal h2 { margin: 4px 0 10px; font-size: 17px; }
 .modal input[type=text] { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px 8px; font: inherit; color: #eee; background: #18191c; border: 1px solid #777; border-radius: 4px; }
 .small { color: #aaa; font-size: 12px; }
+#host-toolbar { gap: 6px; padding: 5px 10px; }
+#host-toolbar button, #host-toolbar > details > summary { padding: 3px 8px; }
+#host-toolbar[hidden] { display: none; }

@@ -137,6 +137,9 @@ async function simpleLayout() {
   await scExec('ui.dock', { operation: 'close', panel: 'tracks' }).catch(() => {});
   await scExec('ui.dock', { operation: 'close', panel: 'clips' }).catch(() => {});
   await scExec('ui.dock', { operation: 'open', panel: 'midi' }).catch(() => {});
+  // Keep the tracks big: the MIDI editor gets about a third of the height.
+  const h = Math.round(Math.max(180, Math.min(320, (SC.frame.clientHeight || 650) * 0.36)));
+  await scExec('ui.dock', { operation: 'resizeSplit', path: [], size: { FixedSecond: h } }).catch(() => {});
 }
 async function fullLayout() {
   await scExec('ui.dock.reset', {}).catch(() => {});
