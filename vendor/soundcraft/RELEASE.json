@@ -1,0 +1,22 @@
+{
+  "upstream": "storytold/soundcraft",
+  "tag": "v0.21.0",
+  "zip": "soundcraft-web-0.21.0.zip",
+  "zip_sha256": "ab702786b24d2fcfde729825b606500f7ff602bd5c41552599e052a82eadd4e7",
+  "source": "https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-web-0.21.0.zip",
+  "files": {
+    ".htaccess": "c92d61b428bff284fce08dc57f0255261476397f2cba5836c833974eded5c725",
+    "ATTRIBUTION.md": "24fc91f7daf99fc34c6aeb221677784ce9fa19085660b2046e143bf2e44d4b3c",
+    "HOSTING.md": "55d414395314de569bbf54ab026f993f2dbb100192f7749a375c31b7aad80603",
+    "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "LICENSE-MIT": "6aff3a3f0d8eb4c2d4fca151a00cdf26d8ff3020889402a453381a12dba3381e",
+    "NOTICE": "caf3838af5da9b5b7a667125da097d93b7e7e332c65a9a6a154b8242ea21301b",
+    "README.md": "966d9f29ee16aa0abbfeaf713356860682563504afe858953e9cd2b03b4dfb4c",
+    "_headers": "e3e253de74fb99a761fc91d4dec4b81ad6a1022b29c98761b5ac1e8ba5aff05a",
+    "ai.storyteller.soundcraft-4f86cc0f1d19c49f.png": "b91bbf89680d702f8931d1a033465697ce814e2f62a9fdbadc4f4b76a1295dfe",
+    "index.html": "04f47778a363bad64394010db27e212bb2c60d8d1cdc8b716cd6e28d75fa550d",
+    "snippets/eframe-d31a8450ea12dfc1/inline0.js": "22a98f9d0c5a0532d291bdc9a3050439420b3d11143b4568fcfd3c66fff36995",
+    "soundcraft-web-5560d7ecb03ae73.js": "4776eb61993e4f55b4cd1f7a91af7236e4ab50f6e8052f006b0c438ee0b07e4d",
+    "soundcraft-web-5560d7ecb03ae73_bg.wasm": "4f0c93604d4bedf3a99b29064d6ac77ee320e448b7ec48e876f1ed3938446a6c"
+  }
+}

@@ -1,0 +1,94 @@
+name: Build SoundCraft for the web (school patches)
+
+# Builds the official SoundCraft source at the pinned release tag with upstream's own web packaging
+# script (packaging/web/package.sh: trunk build --release + zip). When `patch` is true,
+# scripts/patch_soundcraft_source.py first applies the school's small browser-only changes (hide
+# options that cannot work in a browser). Import the artifact with scripts/import_custom_build.py
+# and commit custom-build/ to deploy it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: Apply the school patches (scripts/patch_soundcraft_source.py)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  UPSTREAM_TAG: v0.21.0
+  UPSTREAM_REF: 8e700934fd37f74377b21d8625329ac517012e54 # v0.21.0
+  TRUNK_VERSION: v0.22.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Check out official SoundCraft source
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/soundcraft
+          ref: ${{ env.UPSTREAM_REF }}
+          persist-credentials: false
+      - name: Check out this repository (patch scripts)
+        uses: actions/checkout@v4
+        with:
+          path: school
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Install trunk (official release binary, checksum checked)
+        run: |
+          base=https://github.com/trunk-rs/trunk/releases/download/$TRUNK_VERSION
+          curl -sSfL -o trunk.tar.gz "$base/trunk-x86_64-unknown-linux-gnu.tar.gz"
+          curl -sSfL -o trunk.sha256 "$base/trunk-x86_64-unknown-linux-gnu.tar.gz.sha256"
+          echo "$(cut -d' ' -f1 trunk.sha256)  trunk.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" && tar -xzf trunk.tar.gz -C "$HOME/.local/bin" trunk
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          rm trunk.tar.gz trunk.sha256
+      - name: Apply school patches
+        if: ${{ inputs.patch }}
+        run: |
+          python3 school/scripts/patch_soundcraft_source.py .
+          git diff > soundcraft-source.patch
+          cat soundcraft-source.patch
+          if [ ! -s soundcraft-source.patch ]; then echo "patches missing"; exit 1; fi
+      - name: No patches (official source as-is)
+        if: ${{ !inputs.patch }}
+        run: ': > soundcraft-source.patch'
+      - name: Build and package using the upstream script
+        run: |
+          sudo apt-get install -y zip >/dev/null
+          trunk --version
+          packaging/web/package.sh
+      - name: Record build metadata
+        env:
+          PATCHED: ${{ inputs.patch }}
+        run: |
+          cp dist/release/soundcraft-web-*.zip soundcraft-web.zip
+          python3 - <<'PY'
+          import json, os, datetime
+          json.dump({
+              'upstream': 'storytold/soundcraft',
+              'upstream_tag': os.environ['UPSTREAM_TAG'],
+              'upstream_ref': os.environ['UPSTREAM_REF'],
+              'patched': os.environ['PATCHED'] == 'true',
+              'workflow_run': int(os.environ['GITHUB_RUN_ID']),
+              'built': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+          }, open('BUILD.json', 'w'), indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soundcraft-web
+          path: |
+            soundcraft-web.zip
+            soundcraft-source.patch
+            BUILD.json
